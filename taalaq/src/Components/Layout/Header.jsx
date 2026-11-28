@@ -51,14 +51,16 @@ export default function Header() {
   return (
     <>
       <AppBar position="sticky" sx={{ backgroundColor: "#0f172a", width: "100%" }}>
-        <Container maxWidth="xl" disableGutters sx={{ px: { xs: 1.5, sm: 3 } }}>
+        <Container maxWidth="xl" disableGutters sx={{ px: { xs: 1.5, sm: 2.5, md: 3 } }}>
           <Toolbar
             disableGutters
             sx={{
+              flexWrap: { xs: "nowrap", md: "wrap" },
               justifyContent: "space-between",
               alignItems: "center",
               minHeight: { xs: 56, sm: 64 },
-              gap: 1,
+              py: { md: 0.75 },
+              gap: { xs: 0.75, md: 1 },
             }}
           >
             <Stack direction="row" alignItems="center" spacing={1} sx={{ flexShrink: 0 }}>
@@ -82,7 +84,11 @@ export default function Header() {
                   flexShrink: 0,
                 }}
               />
-              <Typography variant="h6" fontWeight="bold" sx={{ fontSize: { xs: "1rem", sm: "1.25rem" } }}>
+              <Typography
+                variant="h6"
+                fontWeight="bold"
+                sx={{ fontSize: { xs: "1rem", sm: "1.15rem", lg: "1.25rem" } }}
+              >
                 Taalaq
               </Typography>
             </Stack>
@@ -113,8 +119,9 @@ export default function Header() {
 
             <Stack
               direction="row"
-              spacing={0.5}
+              spacing={{ md: 0.25, lg: 0.5 }}
               flexWrap="wrap"
+              justifyContent="center"
               sx={{ display: { xs: "none", md: "flex" } }}
             >
               {navItems.map((item) => (
@@ -125,6 +132,8 @@ export default function Header() {
                   sx={{
                     color: "#e2e8f0",
                     borderRadius: 0,
+                    px: { md: 0.9, lg: 1.5 },
+                    fontSize: { md: "0.78rem", lg: "0.875rem" },
                     "&.active": {
                       color: "#38bdf8",
                       fontWeight: "bold",
@@ -150,8 +159,8 @@ export default function Header() {
                   color: "#38bdf8",
                   textTransform: "none",
                   minWidth: "auto",
-                  px: { xs: 0.75, sm: 1.5 },
-                  fontSize: { xs: "0.75rem", sm: "0.875rem" },
+                  px: { xs: 0.75, md: 1, lg: 1.5 },
+                  fontSize: { xs: "0.75rem", md: "0.78rem", lg: "0.875rem" },
                 }}
               >
                 {currentUser?.name}
@@ -165,8 +174,8 @@ export default function Header() {
                 onClick={logout}
                 sx={{
                   minWidth: "auto",
-                  px: { xs: 0.75, sm: 1.5 },
-                  fontSize: { xs: "0.75rem", sm: "0.875rem" },
+                  px: { xs: 0.75, md: 1, lg: 1.5 },
+                  fontSize: { xs: "0.75rem", md: "0.78rem", lg: "0.875rem" },
                 }}
               >
                 Logout
